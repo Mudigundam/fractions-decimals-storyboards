@@ -4,7 +4,7 @@ const IK=s=>'ink-'+s.id+'-1',bk=x=>x.i+':'+x.p,inks=s=>load(IK(s)),frames=s=>s.B
 const has=v=>!!v&&(v.s.length>0||!!v.n.trim());
 const frameOf=(s,key)=>{const[i,p]=key.split(':').map(Number),f=frames(s).filter(x=>x.i===i);return f.find(x=>x.p===p)||f.reduce((a,x)=>!a||Math.abs(x.p-p)<Math.abs(a.p-p)?x:a,null)};
 const inkFor=(s,x)=>{const a=inks(s);return Object.keys(a).filter(k=>has(a[k])&&frameOf(s,k)===x).map(k=>a[k])};
-function saveInk(s,key,v){const a=inks(s);if(has(v))a[key]=v;else delete a[key];try{localStorage.setItem(IK(s),JSON.stringify(a));return true}catch{return false}}
+function saveInk(s,key,v){const a=inks(s);if(has(v))a[key]=v;else delete a[key];try{localStorage.setItem(IK(s),JSON.stringify(a));fbShow();return true}catch{return false}}
 const words=(s,x)=>{const t=s.L[x.i],n=frames(s).find(y=>y.i===x.i&&y.p>x.p);return t.slice(x.p,n?n.p:t.length).trim()};
 function shape([m,...q]){const[t,col='#ff1744',wd=9]=m.split('/'),[a,b,c,d]=q,l=q.length,hl=26+2.2*wd;let g;
  if(t==='circle')g=`<ellipse cx="${(a+c)/2}" cy="${(b+d)/2}" rx="${Math.abs(c-a)/2}" ry="${Math.abs(d-b)/2}"/>`;
