@@ -2,7 +2,7 @@
 // bar in front of the presenter, with the fraction on its left
 const bar=(n,y,o={})=>{const w=WW/n,h=o.h||110;return [rect('bb',X0+WW/2,y,WW,h,'#3a18c0',{rx:8,sw:6}),[...Array(n)].map((_,i)=>{const f=o.lit&&o.lit(i)?YE:(o.or&&o.or(i)?'#f08a24':'');return f&&rect('bf'+i,X0+w*(i+.5),y,w-4,h-8,f,{rx:4,sw:0})}),o.cut&&[...Array(n-1)].map((_,i)=>Ln('bc'+i,X0+w*(i+1),y-h/2,X0+w*(i+1),y+h/2,'#fff',5)),o.val&&[...Array(n)].map((_,i)=>o.val(i)&&T('bv'+i,X0+w*(i+.5),y,o.vt,{f:50}))]};
 const env=(x,y,s,o={})=>S('env',x,y,`<g stroke="#2c7a45" stroke-width="4" fill="#7fd08a"><rect x="-70" y="${o.open?-150:-108}" width="170" height="80" rx="8"/><rect x="-80" y="${o.open?-128:-94}" width="170" height="80" rx="8"/><rect x="-90" y="${o.open?-106:-80}" width="170" height="80" rx="8"/></g><rect x="-110" y="-50" width="220" height="140" rx="14" fill="#f2d9a0" stroke="#a8823a" stroke-width="5"/><path d="M-108 -46L0 30L108 -46" fill="none" stroke="#a8823a" stroke-width="5"/>${o.lock?`<path d="M-30 28a30 30 0 0 1 60 0" fill="none" stroke="#8b95a5" stroke-width="12"/><rect x="-46" y="28" width="92" height="70" rx="12" fill="#5a22e8"/><text y="66" class="sn" font-size="${75/s}" style="fill:#fff">?</text>`:''}`,{s});
-const aar=IR('who',1595,356,330,'Aarav',WHO(330)),pay=(o)=>[aar,P('pan',856,772,1060,370),env(640,790,1.5,o),CO('nm',790,715,1110,715,o.t||"Aarav's pay",o.b)];
+const aar=IR('who',1595,356,330,'Aarav',WHO(330)),pay=(o)=>[mv(aar,-20),P('pan',960,793,1060,346),env(744,803,1.4,o),CO('nm',884,735,1214,735,o.t||"Aarav's pay",o.b)];
 const hd=(s)=>QB('hd',960,488,s),pan=P('pan',960,768,1540,356);
 const q42="3/8 of Aarav's earnings is ₹75.|How much did Aarav earn in all?",q65="10% of Aarav's earnings is ₹75.|How much did Aarav earn in all?",half=(q,n)=>q.split('|')[n],wq=(q,o)=>[mv(aar,-20),QB('cl',960,840,q,o)];
 const keep=(n,a,big)=>PB('kp',960,775,'The idea to keep',[a,big?'known_amount ÷ fraction':'Set_up_the_division','Apply_the_reciprocal'].map((t,i)=>(i<n?'^':'#')+(i+1)+' '+(i<n?t:t.split(' ').map(w=>'#'+w).join(' '))).join('|'),{w:980});
@@ -40,7 +40,7 @@ U('Out: Everything clears before the cut',['',[],'uw']);
 SB('r65',65,'G08P2C01ST2J6','Finding the whole (percentages)',['Made from the video script v2 page, with fewer words on screen. No cross is used anywhere, as the page asks.','₹ is written in place of "Rs", to match row 42.']);
 U('Screen: Presenter only. Title card "Aarav\'s Earnings" can come before this (3 seconds, no voice)',['',[],'uw']);
 U('Picture: Locked envelope, in front of the presenter|Box: Image revealer with Aarav, label box "Aarav\'s pay" on the envelope',['',pay({lock:1}),'c']);
-U('Highlight: The "?" on the lock',['',[pay({lock:1}),ring('rg',640,889,82)]]);
+U('Highlight: The "?" on the lock',['',[pay({lock:1}),ring('rg',744,891,72)]]);
 U('Box: The word problem starts in the paragraph box and fills in as it is read',['',wq(half(q65,0))]);
 U('Box: The question is added as the second line',['',wq(half(q65,0),{rd:0})],['How much',wq(q65,{rd:0})]);
 const H1='Step 1: Simplify the percentage',sc=[['0%',X0],['10%',X0+120],['50%',X0+600],['100%',X0+1200]].map(([a,x])=>T('pc'+a,x-(x>1600?8:0),800,a,{f:50}));

@@ -28,7 +28,7 @@ const fin=[wh('a',560),wh('b',820),Q('a4',1120,RY,0),Q('b4',1120,RY,90),Q('b5',1
 U('In: The + goes and the answer closes up: 2 3/4',['',[pan,fin,tt('2 + 3/4')]],['2 and 3',[pan,fin,tt('*2_3/4')]]);
 U('Box: The full sum|Out: Everything clears after "improper fractions"|Shot: Ultra wide from "We just added", and the VO carries on over it',['',B('sum',960,757,'1_1/4 + 1_2/4 = *2_3/4',{f:100})],['We just',[],'uw']);}
 // ---------- row 43
-SB('r43',43,'G07P1C08ST5J2','Fractions-inside-fractions',['Made from the animated page v9: same voice, same order, 48 lines, with fewer words on screen. This is the longest file.','The figure needs the full height, so here the presenter stands on the left, the figure is on the right, and the working box is in front of the presenter. The presenter is in the middle when only the working is shown.','Copies only slide or turn. They never flip, as the page asks.']);
+SB('r43',43,'G07P1C08ST5J2','Fractions-inside-fractions',['Made from the animated page v9: same voice, same order, 48 lines, with fewer words on screen. This is the longest file.','The figure needs the full height, so here the presenter stands on the left, the figure is on the right, and the working box is centred on the presenter. The presenter is in the middle when only the working is shown.','Copies only slide or turn. They never flip, as the page asks.']);
 {const U0=175,GX=1105,GY=128,g=(u,v)=>[GX+U0*u,GY+U0*v],ln=(k,a,b,c='#fff',w=5,o=1)=>{const[p,q]=g(...a),[r,s]=g(...b);return Ln(k,p,q,r,s,c,w,'',{o})};
 const TRI=[[-1,1],[1,1],[1,-1]].map(p=>p.map(x=>x*U0)),sc=p=>p.map(q=>q.map(x=>x*U0)),pg=p=>p.map(q=>q.map(x=>x*U0).join()).join(' ');
 const gt=(k,c,r,o={})=>poly(k,...g(...c),TRI,o.f||'#57fd8455',{c:GN,sw:7,r,o:o.o??1});
@@ -42,16 +42,16 @@ const F=(o={})=>{const {t=0,c=0,l=0,s=1}=o,ly=v=>v==='y'?[YE,10,1]:v==='g'?[GN,1
  c&&[ln('c1',[2,2],[4,0],...ly(o.sl||c)),ln('c2',[3,0],[3,2],...ly(o.vl||c)),ln('c3',[2,1],[4,1],...ly(c))],
  o.w&&ow(o.w>1),o.e]};
 // working box in front of the presenter; BC is the same box when the presenter is in the centre
-const bd=(s,o={})=>B('bd',565,o.y||757,s,{}),BC=(s,y=757)=>B('bd',960,y,s,{f:/[a-z]{3}|\|/.test(s)?75:100}),kw=(s)=>Lb('kw',565,757,s);
+const PX=415,bd=(s,o={})=>B('bd',o.x||PX,o.y||757,s,o.f?{f:o.f}:{}),BC=(s,y=757)=>B('bd',960,y,s,{f:/[a-z]{3}|\|/.test(s)?75:100}),kw=(s)=>Lb('kw',PX,757,s);
 const lab=(k,u,v,t,o={})=>T(k,...g(u,v),t,{f:50,...o});
-const ALL={t:1,c:1,l:1},Qt='What fraction of the|whole square is shaded?',Qn='What fraction of the|square is shaded now?',Q=()=>QB('kw',565,757,Qt);
+const ALL={t:1,c:1,l:1},Qt='What fraction of the|whole square is shaded?',Qn='What fraction of the|square is shaded now?',Q=()=>QB('kw',PX,757,Qt);
 U('Picture: The full figure, on the right|Highlight: The square, then all the lines, then the shaded region',['',[],'uw'],['Look at',F({...ALL,w:1}),'l'],['Lines go',F({t:'y',c:'y',l:'y'})],['and one',F({...ALL,sh:1})]);
 U('Box: Question in the paragraph box, in front of the presenter|Highlight: Whole square, then the shaded region',['',F(ALL)],['what fraction',[F({...ALL,w:1}),Q()]],['is shaded',[F({...ALL,sh:1}),Q()]]);
 U('Highlight: Only the three slanted lines outside the corner',['',[F(ALL),Q()]],['And some',[F({...ALL,t:'y'}),Q()]]);
-const df=DF('df',565,790,'Fraction','compares a *part|to a *whole');
+const df=DF('df',PX,790,'Fraction','compares a *part|to a *whole');
 U('Box: Definition box "Fraction"|Highlight: Whole square, with its label',['',F(ALL)],['A fraction',[F(ALL),df]],['Here',[F({...ALL,w:2}),df]]);
 U('Highlight: Shaded region|Box: Label box "part", then shaded = ? × whole',['',[F({...ALL,sh:1}),CO('pl',1760,338,965,218,'part')]],['So the',[F({...ALL,sh:1}),bd('shaded = *?')]],['times',[F({...ALL,sh:1,w:1}),bd('shaded = ? *× *whole')]]);
-U('Highlight: The "?"',['',[F(ALL),bd('shaded = *? × whole')]],['So',[F(ALL),QB('kw',565,757,'Find an easier|fraction first.')]]);
+U('Highlight: The "?"',['',[F(ALL),bd('shaded = *? × whole')]],['So',[F(ALL),QB('kw',PX,757,'Find an easier|fraction first.')]]);
 U('Out: The three trick lines fade|Dim: The lines in the corner|Highlight: Big square, then the little square',['',F({...ALL,t:'y'})],['The lines in',F({c:'y',l:1})],['Now we',F({c:.18,l:1,w:1})],['with a little',F({c:.18,l:1,q:2})]);
 const C=o=>F({c:.18,l:1,...o});
 U('Box: little square = ?|Highlight: Whole, then the little square',['',C({})],['the part',[C({w:2}),bd('little_square = *?')]],['this little',[C({q:2}),bd('*little_square = ?')]]);
@@ -64,9 +64,9 @@ U('Out: The copies|Box: little square = 1/4 stays',['',[C({q:1}),bd(L1)]],['keep
 const n12=[lab('n1',3.5,1.5,'1'),lab('n2',2.5,.5,'2')];
 U('Highlight: The lines inside, then the slanted line in green|In: 1 and 2 on the two triangles',['',C({q:2})],['the shaded',C({q:1,sh:1})],["So let's",F({c:'y',l:1,q:1})],['This slanted',F({c:1,sl:'g',l:1,q:1})],['two triangles',[F({c:1,sl:'g',l:1,q:1}),gt('g1',[3,1],0),n12]]);
 const G=(o={},x)=>[F({c:.18,l:1,s:.35,...o}),gt('g1',[3,1],0,{f:o.gf}),x];
-U('Highlight: The bottom triangle in green|Box: triangle = ? of little square',['',G()],['the whole',G({s:1,sh:1})],['what part',[G({q:1}),bd('triangle = *? of little_square')]]);
-U('Move: A copy turns half a turn and lands on the other triangle|Box: triangle = 1/2 of little square',['',[G(),gt('g2',[3,1],0),bd('triangle = ? of little_square')]],['turn it',[G(),gt('g2',[3,1],180),bd('triangle = ? of little_square')]],['two equal',[G(),gt('g2',[3,1],180),n12,kw('2 equal halves')]],['The triangle is',[G(),bd('triangle = *1/2 of little_square')]]);
-const t2=(a,b)=>bd(`triangle = ${a}1/2 of little_square|little_square = ${b}1/4 of whole`);
+U('Highlight: The bottom triangle in green|Box: triangle = ? of little square',['',G()],['the whole',G({s:1,sh:1})],['what part',[G({q:1}),bd('triangle = *? of little_square',{f:50})]]);
+U('Move: A copy turns half a turn and lands on the other triangle|Box: triangle = 1/2 of little square',['',[G(),gt('g2',[3,1],0),bd('triangle = ? of little_square',{f:50})]],['turn it',[G(),gt('g2',[3,1],180),bd('triangle = ? of little_square',{f:50})]],['two equal',[G(),gt('g2',[3,1],180),n12,kw('2 equal halves')]],['The triangle is',[G(),bd('triangle = *1/2 of little_square',{f:50,x:421})]]);
+const t2=(a,b)=>bd(`triangle = ${a}1/2 of little_square|little_square = ${b}1/4 of whole`,{f:50,x:465});
 U('Box: Both facts, the = signs one below the other|Highlight: 1/2 with the triangle, then 1/4 with the little square',['',[G(),t2('*','*')]],['This triangle',[G({gf:'#57fd84aa'}),t2('*','')]],['and the little',[G({q:2,w:1}),t2('','*')]]);
 U('Highlight: The vertical line in green',['',F({c:.18,vl:'g',l:1,s:.35})]);
 U('Box: 1/2 and 1/4, then "of" comes between them',['',[G(),bd('*1/2 #of *1/4')]],['The triangle',[G({gf:'#57fd84aa'}),bd('*1/2 #of 1/4')]],['and the',[G({q:2,w:1}),bd('1/2 #of *1/4')]],['So the',[G({gf:'#57fd84aa'}),bd('1/2 *of 1/4')]]);
@@ -79,10 +79,10 @@ const ps=[[[2,2],[3,2],[3,1]],[[3,1],[4,1],[4,2],[3,2]],[[3,1],[4,1],[4,0]]],pc=
 const part=(on,f='#ffd24acc')=>on.map(i=>S('p'+i,GX,GY,`<polygon points="${pg(ps[i])}" fill="${f}" stroke="${YE}" stroke-width="7"/>`)),pn=(a=[0,1,2])=>a.map(i=>lab('pn'+i,...pc[i],String(i+1),{c:'#1c1838'}));
 const GP=(on=[],nums=[0,1,2],o={})=>[F({l:.35,s:on.length?.5:1,...o}),gt('g1',[3,1],0,{f:on.length?'#57fd8422':'#57fd8466'}),ln('i1',[3,1],[3,2],o.il||'#fff',7),ln('i2',[3,1],[4,1],o.il||'#fff',7),part(on),pn(nums)];
 U('Highlight: The two lines inside the triangle|In: Numbers 1, 2, 3 on the parts',['',GP([],[],{sh:1})],['The lines',GP([],[],{il:YE})],['one, two',GP()]);
-U('Box: each part = 1/3 ?, then 1/3 = 1 of 3 equal parts|Highlight: "equal"',['',GP([0,1,2])],['one over',[GP([0,1,2]),bd('each_part = *1/3 *?')]],['But',[GP(),bd('1/3 = 1 of 3 *equal parts')]]);
+U('Box: each part = 1/3 ?, then 1/3 = 1 of 3 equal parts|Highlight: "equal"',['',GP([0,1,2])],['one over',[GP([0,1,2]),bd('each_part = *1/3 *?')]],['But',[GP(),bd('1/3 = 1 of 3 *equal parts',{x:421})]]);
 U('Highlight: Each part as it is named',['',GP()],['Part one',GP([0])],['Part two',GP([1])],['Part three',GP([2])]);
 U('Box: each part is not 1/3, in red',['',GP([1])],['the others',GP([0,1,2])],['So each',[GP([0,1,2]),bd('each_part !≠ !1/3')]]);
-U('Box: The check in the paragraph box',['',[GP(),QB('kw',565,757,'First check: are|the parts equal?')]],['These',[GP([0,1,2]),kw('Parts are not equal')]]);
+U('Box: The check in the paragraph box',['',[GP(),QB('kw',PX,757,'First check: are|the parts equal?')]],['These',[GP([0,1,2]),kw('Parts are not equal')]]);
 U('Out: The box clears|Highlight: The middle square',['',GP([],[])],['The bigger',GP([1],[1])]);
 U('In: A diagonal from top left to bottom right',['',GP([1],[])],['along',[GP([],[]),ln('dg',[3,1],[4,2],YE,10)]]);
 const ty=(k,c,r,hl=1)=>poly(k,...g(...c),sc([[0,0],[-1,0],[0,-1]]),hl?'#ffd24add':'#ffd24a55',{c:YE,sw:6,r}),T4=[[[3,2],0],[[3,2],90],[[4,1],-90],[[4,1],0]],tn=[[2.7,1.7],[3.3,1.7],[3.7,1.3],[3.7,.7]];
@@ -104,7 +104,7 @@ const cn=(s)=>kw(s);
 U('Picture: The top row fills one by one, then whole rows|Box: The count follows',...['One','two','three','four','five','six','seven','eight'].map((w,i)=>[w,[F({s:.8}),grd,tin(i+1)]]),['Eight in',[F({s:.8}),grd,tin(8),S('rw',...g(2,.5),`<rect x="${-2*U0-4}" y="${-U0/2-4}" width="${4*U0+8}" height="${U0+8}" fill="none" stroke="#57fd84" stroke-width="12"/>`),cn('8 in each row')]],['Sixteen',[F({}),grd,tin(16),cn('16')]],['twenty-four',[F({}),grd,tin(24),cn('24')]],['thirty-two',[F({}),grd,tin(32),cn('32')]],['Thirty-two',[F({}),grd,tin(32),ow(),cn('32 tiny triangles')]]);
 const t32=(s)=>bd('tiny_triangle = 1/32|shaded = '+s);
 U('Box: tiny triangle = 1/32, then shaded = ?/32',['',[F({}),grd,tin(32),bd('tiny_triangle = *1/32')]],['Now',[F({sh:1}),grd,t32('*?/32')]]);
-U('Highlight: The three shaded tiny triangles, one by one|Box: shaded = 3/32, then the question comes back with 3/32 in a small box beside it',['',[F({}),grd,on3(1),t32('?/32')]],['two',[F({}),grd,on3(2),t32('?/32')]],['three.',[F({}),grd,on3(3),t32('?/32')]],['so three',[F({}),grd,on3(3),t32('*3/32')]],['The exact',[F({}),grd,on3(3),QB('kw',565,757,Qt,{rd:0,a:'*3/32'})]]);
+U('Highlight: The three shaded tiny triangles, one by one|Box: shaded = 3/32, then the question comes back with 3/32 in a small box beside it',['',[F({}),grd,on3(1),t32('?/32')]],['two',[F({}),grd,on3(2),t32('?/32')]],['three.',[F({}),grd,on3(3),t32('?/32')]],['so three',[F({}),grd,on3(3),t32('*3/32')]],['The exact',[F({}),grd,on3(3),QB('kw',494,757,Qt,{rd:0,a:'*3/32'})]]);
 U('Out: The grid|Highlight: The vertical line in green',['',F({c:1,l:1})],['this vertical',F({c:1,l:1,vl:'g'})]);
 const hf=(k,c,f='#ffd24a77',o={})=>rect(k,...g(...c),U0,2*U0,f,{c:YE,sw:7,rx:0,...o}),RH='right_half = ';
 U('Move: A copy of the right half slides onto the left half|Box: right half = 1/2, then keyword "A rectangle this time"',['',F({c:.18,l:1,vl:'g',q:1})],['A copy',[F({c:.18,l:1,vl:'g'}),hf('hr',[3.5,1]),hf('hl',[3.5,1])]],['to the left',[F({c:.18,l:1,vl:'g'}),hf('hr',[3.5,1]),hf('hl',[2.5,1])]],['so the right',[F({c:.18,l:1,vl:'g'}),hf('hr',[3.5,1]),bd(RH+'*1/2')]],['holds',[F({c:.18,l:1,vl:'g',sh:1}),hf('hr',[3.5,1],'#ffd24a33'),bd(RH+'1/2')]],['This time',[F({c:.18,l:1,vl:'g'}),hf('hr',[3.5,1],'#ffd24a55'),kw('Rectangle this time')]]);
@@ -114,8 +114,8 @@ const tw=(a)=>bd(`^triangle = ${a}3/32|*rectangle = ${a}3/32`);
 U('Highlight: The slanted and the vertical line|Box: triangle = 3/32, rectangle = 3/32',['',F({l:1,c:.18,sl:'g',vl:'g'})],['two different shapes',[F({l:1,c:.18,sl:'g',vl:'g'}),gt('g1',[3,1],0,{f:'#57fd8433'}),hf('hr',[3.5,1],'#ffd24a22')]],['the same',[F({l:1,c:.18,sl:'g',vl:'g'}),gt('g1',[3,1],0,{f:'#57fd8433'}),hf('hr',[3.5,1],'#ffd24a22'),tw('')]],['So the',[F({l:1,c:.18,sl:'g',vl:'g',sh:1}),tw('')]]);
 const EX=(o={},x)=>[F({s:0,l:.5,...o}),gt('g1',[3,1],0,{f:'#57fd8422'}),S('sd2',GX,GY,`<polygon points="${pg([[3,1],[4,0],[4,2]])}" fill="#ff9a3c"/>`),ln('i1',[3,1],[3,2],'#fff',7),ln('i2',[3,1],[4,1],'#fff',7),ln('dg',[3,1],[4,2],'#fff',7),x];
 const on2=n=>[3,2].slice(0,n).map((i,j)=>[ty('y'+i,...T4[i]),lab('yn'+i,...tn[i],String(j+1),ck)]);
-U('Picture: Same figure, with two tiny triangles shaded|Box: Question in the paragraph box',['',GD({})],['now only',EX({},on2(2))],["Let's find",[EX({w:1}),QB('kw',565,757,Qn)]]);
-U('Box: tiny triangle = 1/32, then shaded = 2/32, then the question comes back with 2/32 in a small box beside it|Highlight: The big square, with its label',['',[EX({},on2(1)),bd('tiny_triangle = *1/32')]],['We have',[EX({},on2(2)),t32('*2/32')]],['And remember',[EX({w:2}),QB('kw',565,757,Qn,{rd:0,a:'*2/32'})]]);
+U('Picture: Same figure, with two tiny triangles shaded|Box: Question in the paragraph box',['',GD({})],['now only',EX({},on2(2))],["Let's find",[EX({w:1}),QB('kw',PX,757,Qn)]]);
+U('Box: tiny triangle = 1/32, then shaded = 2/32, then the question comes back with 2/32 in a small box beside it|Highlight: The big square, with its label',['',[EX({},on2(1)),bd('tiny_triangle = *1/32')]],['We have',[EX({},on2(2)),t32('*2/32')]],['And remember',[EX({w:2}),QB('kw',474,757,Qn,{rd:0,a:'*2/32'})]]);
 const RS=['Find_a_shape_that_holds_it','Shape = 1/8 of whole','Shaded = 3/4 of shape','Multiply_the_two'],rc=(n,h)=>PB('rc',960,757,'The recipe',RS.map((t,i)=>{const on=i<n;return `${on?'^':'#'}${i+1} `+t.split(' ').map(w=>(on?(i===h?'*':''):'#')+w).join(' ')}).join('|'),{w:900});
 U('Picture: All the lines come back',['',F({l:1,c:.18})],['too tricky',F(ALL)]);
 U('Shot: Presenter in the middle|Box: Box with the heading "The recipe". Each step comes on its "step"',['',rc(1),'c'],['Step two',rc(2)],['one over eight',rc(2,1)],['Step three',rc(3)],['three over four',rc(3,2)],['Step four',rc(4,3)],['One over eight times',BC('1/8 × 3/4 = *3/32')]);

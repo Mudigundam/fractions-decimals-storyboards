@@ -27,9 +27,10 @@ User decisions 2027-01-01: one page with a list of names, click opens the full s
 - VERSION 3: every question, instruction and step heading is a PARAGRAPH BOX: helper QB in eng.js, Lato 50, sentence case, left aligned, words fill in as they are read; o.a puts the answer in a small box beside it. Single line box 60 is only for a keyword.
 - VERSION 3: no box touches another. Clear gap of at least 24 px on every side, measured by audit.sh (reports GAP / EDGE). audit.sh must say CLEAN for every row (row 70's two "size 83" lines are a deliberate pulse).
 - QUESTION COMES BACK: wherever a question is asked and later solved, bring the same question back once the working is done, with the answer in a small box beside it (QB with a:'*answer'), both size 50. Skip only when there is no definite answer (user, 2027-01-01). Row 69 asks no question; row 64's answers are in its table.
+- BOX PLACE: a box in front of the presenter is always centred on the presenter (x 415 when the presenter is mid left, 960 when in the middle), never between the presenter and the figure. Long workings go to size 50 so they fit; only a question with its answer box may run further right (user's mark on row 43 line 6, 2027-01-01).
 - Never end with "I'll see you soon" or similar; write a different closing line.
 
-## Built: Fractions-and-Decimals-storyboards.html (12 storyboards, version 3; rows 42, 44, 65 stay version 3, the rest are version 4). Version 1 is in old-version-1/.
+## Built: Fractions-and-Decimals-storyboards.html (12 storyboards, version 3; row 44 is version 3, row 43 is version 5, the rest are version 4). Version 1 is in old-version-1/.
 Source: source-all-storyboards/. Voice lines in vo.js. Edit a1.js (rows 6, 16), a2.js (59, 64), a3.js (42, 65, 44, 49), a4.js (70, 76), a5.js (69, 43); helpers in eng.js. Then: node load.js a1.js a2.js a3.js a4.js a5.js; if voice lines changed, node dump.js and python3 au.py; then python3 build.py "<output path>". Layout check: page address #audit/r42; all frames: #grid-r42.
 Open points: row 70 and 76 closing lines written by Claude (DJ to OK 76); hold times to Kushal/DJ come from the FINAL video; Aisha (49) and Aarav (42, 65) are marked spaces for library art; rows 44, 49 still WIP in the sheet; row 59 ends "Thank you." from the draft.
 
