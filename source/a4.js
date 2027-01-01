@@ -1,0 +1,86 @@
+{const CY=630;
+// cards in front of the presenter; goal on the left of the presenter, pattern on the right
+const seq=(cs,o={})=>{const n=cs.length,g=o.g||250,CX=i=>960+(i-(n-1)/2)*g;return [o.noGoal||QB('goal',350,200,'Find the pattern.'),o.band!=null&&rect('band',CX(o.band)+g/2,CY,g+214,148,'#5a22e855',{c:'#5a22e8',sw:6,rx:22}),
+ cs.map((c,i)=>card('c'+i,CX(i),CY,c,{f:c.includes('/')||cs.some(q=>q.includes('/'))?50:75,w:200,ht:132,st:(o.hl||[]).includes(i)?'hl':o.nx===i?'nx1':c==='?'?'q':'',s:o.pulse===i?1.1:1})),
+ (o.arcs||[]).map((l,i)=>l!=null&&[arc('a'+i,CX(i)+16,CX(i+1)-16,CY-76,30),l&&Lb('al'+i,CX(i)+g/2,l.includes('/')?460:485,l,{y:o.gl,ti:1})]),
+ (o.ok||[]).map(i=>ok('ok'+i,CX(i)+72,CY+62)),o.pat&&Lb('pat',1500,200,'Pattern: '+o.pat,{y:1}),o.e]};
+const W=(s,f=75)=>B('wk',960,856,s);
+// ---------- row 70
+SB('r70',70,'G07P1C03ST4J3','Reasoning with sums',['Made from Kushal\'s storyboard page, which is newer than the sample video.','Send Kushal these two times from the FINAL video: when line 13 (12A on the page by Kushal) ends, and when line 22 (20A on the page by Kushal) ends. In this stand-in they are {e13} and {e22}.','The picture holds still for about 1 second at both places. The question pop-ups are added later and are not drawn here.','No captions inside the video.','The last line is a closing line written by Claude.']);
+const A='+ 0.5',R1=['2.3','2.8','3.3','3.8','?','?'],r1=o=>seq(R1,o);
+U('Box: Four number cards and two empty "?" cards, in front of the presenter',['',[],'uw'],['2.3',r1({noGoal:1}),'c']);
+U('Highlight: The first empty card|Box: Question "What comes next?" in the paragraph box, then "Find the pattern." beside the presenter, stays to the end',['',[r1({noGoal:1,nx:4}),QB('qq',960,850,'What comes next?')]],["Let's find",r1({})]);
+U('Highlight: 2.3 and 2.8, with a band around both',['',r1({})],['Look',r1({band:0,hl:[0,1]})]);
+U('In: Dotted arrow from 2.3 to 2.8, no label yet',['',r1({band:0,hl:[0,1]})],['So we',r1({band:0,hl:[0,1],arcs:['']})]);
+const s1=s=>r1({band:0,hl:[0,1],arcs:[''],e:W(s)});
+U('Box: 2.8 − 2.3 = 0.5, below the cards',['',s1('2.8')],['2.3',s1('2.8 − 2.3')],['0.5',s1('2.8 − 2.3 = *0.5')]);
+U('Out: The subtraction goes|Box: "+ 0.5" lands over the arrow',['',r1({band:0,arcs:['']})],['add',r1({band:0,arcs:[A]})]);
+U('Move: The band goes to 2.8 and 3.3',['',r1({band:0,arcs:[A]})],["Let's",r1({band:1,hl:[1,2],arcs:[A]})]);
+U('In: Second arrow, then its label, then a green tick on 3.3',['',r1({band:1,hl:[1,2],arcs:[A,'']})],['0.5',r1({band:1,hl:[1,2],arcs:[A,A]})],['See',r1({band:1,hl:[1,2],arcs:[A,A],ok:[2]})]);
+U('Move: The band goes to 3.3 and 3.8|In: Third arrow, label and green tick',['',r1({band:2,hl:[2,3],arcs:[A,A],ok:[2]})],['0.5',r1({band:2,hl:[2,3],arcs:[A,A,A],ok:[2]})],['3.8',r1({band:2,hl:[2,3],arcs:[A,A,A],ok:[2,3]})]);
+const a3=[A,A,A],q={arcs:a3,ok:[2,3]};
+U('Out: The band. Arrows, labels and ticks stay',['',r1(q)]);
+U('Highlight: All three labels turn yellow together',['',r1({...q,gl:1})]);
+U('Box: Label "Pattern: + 0.5", beside the presenter on the right',['',r1(q)],['That is',r1({...q,pat:'+ 0.5'})]);
+const p={...q,pat:'+ 0.5'},R=(a,b)=>['2.3','2.8','3.3','3.8',a,b];
+U('Highlight: First empty card pulses once on "next number"|Screen: HOLD STILL about 1 second after the voice',['',r1(p)],['next number',r1({...p,nx:4,pulse:4})]);H(1.4);
+U('In: Fourth arrow with its label, then 4.3',['',r1({...p,nx:4})],['0.5',r1({...p,arcs:[...a3,A],nx:4})],['4.3',seq(R('4.3','?'),{...p,arcs:[...a3,A],hl:[4]})]);
+const qa=a=>QB('qq',960,850,'What comes next?',{rd:0,a});
+U('In: Fifth arrow with its label, then 4.8|Box: The question comes back, with "4.3, 4.8" in a small box beside it',['',seq(R('4.3','?'),{...p,arcs:[...a3,A,A]})],['4.8',seq(R('4.3','4.8'),{...p,arcs:[...a3,A,A],hl:[5],e:qa('*4.3, *4.8')})]);
+const Z='− 0.04',r2=(a,d,o)=>seq([a,'2.06','2.02',d>0?'1.98':'?',d>1?'1.94':'?'],{g:290,...o});
+U('Out: The first row, arrows and pattern box|Box: New row with two empty cards',['',seq([])],['2.1',r2('2.1',0)]);
+U('In: Dotted arrow, no label yet',['',r2('2.1',0)],['So this',r2('2.1',0,{arcs:['']})]);
+U('Highlight: A 0 comes in at the end of 2.1',['',r2('2.1',0,{arcs:['']})],['2.10',r2('2.10',0,{arcs:[''],hl:[0]})]);
+U('Box: "− 0.04" over the arrow. No working is shown here',['',r2('2.10',0,{arcs:[''],hl:[0,1]})],['0.04',r2('2.10',0,{arcs:[Z],hl:[0,1]})]);
+U('In: Second arrow with its label, and a green tick on 2.02',['',r2('2.10',0,{arcs:[Z],hl:[1,2]})],['minus',r2('2.10',0,{arcs:[Z,Z],hl:[1,2]})],['2.02',r2('2.10',0,{arcs:[Z,Z],hl:[1,2],ok:[2]})]);
+const z={ok:[2],pat:'− 0.04'};
+U('Box: Label "Pattern: − 0.04", beside the presenter on the right',['',r2('2.10',0,{arcs:[Z,Z],ok:[2]})],['subtract',r2('2.10',0,{...z,arcs:[Z,Z]})]);
+U('Highlight: First empty card pulses once on "comes next"|Screen: HOLD STILL about 1 second after the voice',['',r2('2.10',0,{...z,arcs:[Z,Z]})],['comes next',r2('2.10',0,{...z,arcs:[Z,Z],nx:3,pulse:3})]);H(1.4);
+U('In: Third arrow with its label, then 1.98',['',r2('2.10',0,{...z,arcs:[Z,Z],nx:3})],['0.04',r2('2.10',0,{...z,arcs:[Z,Z,Z],nx:3})],['1.98',r2('2.10',1,{...z,arcs:[Z,Z,Z],hl:[3]})]);
+U('In: Fourth arrow with its label, then 1.94|Box: The question comes back, with "1.98, 1.94" in a small box beside it|Screen: The finished row stays about 4 seconds',['',r2('2.10',1,{...z,arcs:[Z,Z,Z,Z]})],['1.94',r2('2.10',2,{...z,arcs:[Z,Z,Z,Z],hl:[4],e:qa('*1.98, *1.94')})]);H(4);
+U('Screen: Closing line written by Claude. Everything clears before the cut',['',[],'uw']);
+// ---------- row 76
+SB('r76',76,'G07P1C03ST1J7','Steps on the scale',['Made from DJ\'s approved storyboard. Every spoken line is exactly as written there, in the same order.','The learner\'s question comes at 1:50 in DJ\'s video. In this stand-in it is {e28}, when line 28 ends. The board holds still there. Tell DJ the time from the FINAL video.','The goal is on the left of the presenter and the pattern on the right, and both stay to the end.','The last line is a closing line written by Claude. DJ should OK it, as the words must stay exact.']);
+const a='4_2/10',b='4_6/10',n6=k=>[a,b,'5',k>0?'5_4/10':'?',k>1?'5_8/10':'?',k>2?'6_2/10':'?'],D='+ 4/10',s7=(k,o)=>seq(n6(k),o),ng={noGoal:1};
+U('In: Each card on its name, in front of the presenter',['',[],'uw'],['4 and 2',seq([a],{...ng,hl:[0]}),'c'],['4 and 6',seq([a,b],{...ng,hl:[1]})],['5.',seq([a,b,'5'],{...ng,hl:[2]})]);
+U('Screen: Nothing new',['',seq([a,b,'5'],ng)]);
+U('In: Three empty "?" cards|Box: Question in the paragraph box',['',[s7(0,ng),QB('qq',960,850,'What comes next?')]]);
+U('Box: Instruction "Find the pattern." in the paragraph box, beside the presenter',['',s7(0,ng)],["let's",s7(0,{})]);
+U('Box: Definition box "Pattern"',['',s7(0,{e:DF('df',960,870,'Pattern','the same change, again and again')})]);
+U('Highlight: 4 2/10 and 4 6/10',['',s7(0,{})],['Look',s7(0,{band:0,hl:[0,1]})]);
+const f2={band:0,hl:[0,1]},g=(s,o)=>s7(0,{...f2,e:W(s),...o});
+U('Box: Both numbers side by side',['',s7(0,f2)],["let's",g(`${a} #< ${b}`)]);
+U('Box: 4 2/10 < 4 6/10',['',g(`${a} #< ${b}`)],['less',g(`${a} *< ${b}`)]);
+U('Move: The two numbers swap places, and < turns to >',['',g(`${a} < ${b}`)],['4 and 6',g(`${b} *> ${a}`)]);
+U('In: Arrow with the label "+"',['',g(`${b} > ${a}`)],['So we',g(`${b} > ${a}`,{arcs:['+']})]);
+const q1={...f2,arcs:['+ ?']},w=s=>s7(0,{...q1,e:W(s)});
+U('Box: The label turns to "+ ?"',['',s7(0,q1)]);
+U('Box: 2 + ? = 5',['',s7(0,q1)],['From 2',w('2 + *? = 5')]);
+U('Box: 2 + 3 = 5, then 5 − 2 = 3',['',w('2 + *3 = 5')],['And 5',w('5 − 2 = *3')]);
+U('Box: 4 6/10 − 4 2/10',['',w('5 − 2 = 3')],['we subtract',w(`${b} − ${a}`)]);
+U('In: = 4/10',['',w(`${b} − ${a}`)],['is 4',w(`${b} − ${a} = *4/10`)]);
+U('Highlight: The label fills in: "+ 4/10"',['',w(`${b} − ${a} = 4/10`)],['add',s7(0,{...f2,arcs:[D],gl:1})]);
+const s2b={band:1,hl:[1,2]},h=(s,l='+ ?')=>s7(0,{...s2b,arcs:[D,l],e:s&&W(s)});
+U('Move: The band goes to 4 6/10 and 5',['',s7(0,{...f2,arcs:[D]})],["Let's",s7(0,{...s2b,arcs:[D]})]);
+U('Box: 5 > 4 6/10|In: Second arrow with "+"',['',s7(0,{...s2b,arcs:[D],e:W(`5 *> ${b}`)})],['So we',h(`5 > ${b}`,'+')]);
+U('Box: "+ ?", then 5 − 4 6/10',['',h('')],['5 minus',h(`5 − ${b}`)]);
+U('Screen: Nothing new',['',h(`5 − ${b}`)]);
+U('Highlight: 5 and 4 6/10 in the working',['',h(`*5 − *${b}`)]);
+U('Move: 5 turns into 50/10 in its place',['',h(`*5 − ${b}`)],['so 5',h(`*50/10 − ${b}`)]);
+U('Move: 4 6/10 turns into 46/10 in its place',['',h(`50/10 − *${b}`)],['is 46',h('50/10 − *46/10')]);
+U('In: = 4/10|Box: The label fills in, and a green tick comes on 5',['',h('50/10 − 46/10')],['is 4',h('50/10 − 46/10 = *4/10')],['See',s7(0,{...s2b,arcs:[D,D],ok:[2],e:W('50/10 − 46/10 = 4/10')})]);
+U('Highlight: Both labels turn yellow|Box: Label "Pattern: + 4/10", beside the presenter on the right, stays to the end',['',s7(0,{arcs:[D,D],ok:[2],gl:1})],['That is',s7(0,{arcs:[D,D],ok:[2],pat:D})]);
+const k=(m,o)=>s7(m,{ok:[2],pat:D,...o}),c3=[D,D,''],c4=[D,D,'',''],c5=[D,D,'','',''];
+U('In: Arrow from 5 to the next card|Highlight: The card to find, then 5',['',k(0,{arcs:c3,nx:3})],['What',k(0,{arcs:c3,nx:3,hl:[2]})]);
+U('Box: 5 + 4/10 = 5 4/10',['',k(0,{arcs:c3,nx:3,hl:[2],e:W('5 + 4/10')})],['is 5',k(0,{arcs:c3,nx:3,hl:[2],e:W('5 + 4/10 = *5_4/10')})]);
+U('In: 5 4/10 goes to its card. Arrow to the next card|Screen: HOLD STILL after the voice. The journey asks the learner here. Do not draw the question',['',k(1,{arcs:c4,nx:4,hl:[3]})]);H(1.6);
+U('Box: 5 4/10 + 4/10 = 5 8/10',['',k(1,{arcs:c4,nx:4,hl:[3],e:W('5_4/10 + 4/10')})],['is 5',k(1,{arcs:c4,nx:4,hl:[3],e:W('5_4/10 + 4/10 = *5_8/10')})]);
+U('In: 5 8/10 goes to its card. Arrow to the last card',['',k(2,{arcs:c5,nx:5,hl:[4]})]);
+const y=s=>k(2,{arcs:c5,nx:5,hl:[4],e:W(s)});
+U('Box: 5 8/10 + 4/10',['',k(2,{arcs:c5,nx:5,hl:[4]})],['5 and 8',y('5_8/10 + 4/10')]);
+U('Highlight: 5 8/10 in the working',['',y('5_8/10 + 4/10')],['5 and 8',y('*5_8/10 + 4/10')]);
+U('Move: 5 8/10 turns into 58/10 in its place',['',y('*5_8/10 + 4/10')],['that is',y('*58/10 + 4/10')]);
+U('In: = 62/10',['',y('58/10 + 4/10')],['is 62',y('58/10 + 4/10 = *62/10')]);
+U('Box: 62/10 = 6 2/10',['',y('58/10 + 4/10 = *62/10')],['So 62',y('62/10 = *6_2/10')]);
+U('In: 6 2/10 goes to the last card|Box: The question comes back, with the three answers in a small box beside it',['',k(3,{arcs:c5,hl:[5],e:QB('qq',960,850,'What comes next?',{rd:0,a:'*5_4/10, *5_8/10, *6_2/10'})})]);H(1);
+U('Screen: Closing line written by Claude. Everything clears before the cut',['',[],'uw']);}

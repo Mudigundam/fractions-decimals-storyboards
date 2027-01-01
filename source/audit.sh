@@ -1,0 +1,2 @@
+#!/bin/bash
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --disable-gpu --user-data-dir=$PWD/chr_a$1 --window-size=1920,1080 --virtual-time-budget=8000 --dump-dom --enable-logging=stderr "file://$PWD/test.html#audit/$1" 2>err_$1.txt | python3 -c "import sys,re,html;s=sys.stdin.read();m=re.search(r'<pre id=.res.>(.*?)</pre>',s,re.S);print(html.unescape(m.group(1)) if m else 'NO RESULT')"; grep -i uncaught err_$1.txt | cut -c1-250

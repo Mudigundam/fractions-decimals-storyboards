@@ -1,0 +1,2 @@
+const fs=require('fs');const src=fs.readFileSync('vo.js','utf8')+fs.readFileSync('eng.js','utf8')+'\n'+process.argv.slice(2).map(f=>fs.readFileSync(f,'utf8')).join('\n')+'\nmodule.exports=SBS;';
+const m={exports:{}};new Function('module','document',src)(m,{});module.exports=m.exports;if(require.main===module)m.exports.forEach(s=>console.log(s.id,s.L.length,'lines',s.B.length,'beats',s.L.join(' ').split(' ').length,'words'));
